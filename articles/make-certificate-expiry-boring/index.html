@@ -115,7 +115,7 @@
 
     <article itemprop="articleBody" id="content" class="w-90 lh-copy">
       <figure><img src="../cert-expiry.png"
-    alt="SSL Certificate Expiry" width="50%">
+			alt="SSL Certificate Expiry" width="50%">
 </figure>
 
 <p>On 18 November 2025, GitHub had an hour-long outage that affected the heart of their product: Git operations. The post-incident <a href="https://www.githubstatus.com/incidents/5q7nmlxz30sk">summary</a> was brief and honest - the outage was triggered by an internal TLS certificate that had quietly expired, blocking service-to-service communication inside their platform. It’s the kind of issue every engineering team knows <em>can</em> happen, yet it still slips through because certificates live in odd corners of a system, often far from where we normally look.</p>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html
+  class=""
+  lang="en-us"
+>
+  <head>
+    <meta charset="utf-8" />
+
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+<meta name="description" content="" />
+<meta name="HandheldFriendly" content="True" />
+<meta name="MobileOptimized" content="320" />
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+
+
+<meta name="keywords" content="">
+
+
+<meta property="og:type" content="article" />
+<meta property="og:description" content="" />
+<meta property="og:title" content="Observability Needs a Quality Signal" />
+<meta property="og:site_name" content="🏡" />
+<meta property="og:image" content="" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="" />
+<meta property="og:image:height" content="" />
+<meta property="og:url" content="https://rnjn.in/articles/observability-needs-a-quality-signal/" />
+<meta property="og:locale" content="en-us" />
+<meta property="article:published_time" content="2026-12-01
+" /> <meta property="article:modified_time" content="2026-12-01
+" />
+
+
+
+
+
+
+    <title>Observability Needs a Quality Signal</title>
+    <link rel="canonical" href="https://rnjn.in/articles/observability-needs-a-quality-signal/" />
+
+
+    <link
+  rel="stylesheet"
+  href="https://unpkg.com/tachyons@4.11.1/css/tachyons.min.css"
+/>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://rnjn.in/css/style.css" />
+
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/highlightjs@9.12.0/styles/github-gist.css"
+/>
+
+
+      <script async src="https://www.googletagmanager.com/gtag/js?id=G-3R801NES6J"></script>
+      <script>
+        var doNotTrack = false;
+        if ( true ) {
+          var dnt = (navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack);
+          var doNotTrack = (dnt == "1" || dnt == "yes");
+        }
+        if (!doNotTrack) {
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'G-3R801NES6J');
+        }
+      </script>
+
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3R801NES6J"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-3R801NES6J');
+</script>
+
+
+<link rel="stylesheet" href="https://rnjn.in/stylesheets/style.css">
+    <link rel="shortcut icon" href="../../favicon.ico" type="image/x-icon" />
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
+
+<link rel="stylesheet" href="https://rnjn.in/stylesheets/style.css">
+
+  </head>
+
+
+<body
+  lang="en-us"
+  class="w-90 w-60-ns center center-ns mv2 mv5-ns article-page"
+  itemscope
+  itemtype="http://schema.org/Article"
+>
+  <a href="#main" class="skip-link">Skip to main content</a>
+  
+  <nav aria-label="Breadcrumb">
+    <span class="b">/ </span>
+    <a
+      href="https://rnjn.in/"
+      class="b bb bw1 pb1 no-underline black"
+      >🏡</a
+    >
+  </nav>
+
+  <main id="main" class="mt5" role="main">
+    <h1 itemprop="name" id="title">Observability Needs a Quality Signal</h1>
+
+    
+    <div class="toc">
+      <h3>Contents</h3>
+      <nav id="TableOfContents">
+  <ul>
+    <li><a href="#the-assumption-that-made-operational-telemetry-sufficient">The assumption that made operational telemetry sufficient</a></li>
+    <li><a href="#why-the-assumption-no-longer-holds">Why the assumption no longer holds</a></li>
+    <li><a href="#the-missing-signal-is-a-score">The missing signal is a score</a></li>
+    <li><a href="#where-the-score-has-to-live">Where the score has to live</a></li>
+    <li><a href="#what-to-ask-of-a-tool">What to ask of a tool</a></li>
+    <li><a href="#closing">Closing</a></li>
+  </ul>
+</nav>
+    </div>
+    
+
+    <article itemprop="articleBody" id="content" class="w-90 lh-copy">
+      <p><img src="../quality-signal.png" alt="Observability needs a quality signal"></p>
+<p>Observability tells you what a system did. For most of its history that was enough, because for deterministic code what a system did determined whether its output was correct. A request that ran to completion and returned 200 in 80ms had, by construction, produced the output the tests had already verified.</p>
+<p>That stopped being true once model calls, retrieval steps and agent loops entered the request path. A system with probabilistic components can pass every metric you collect while returning wrong answers, and nothing in the telemetry records the difference, because the telemetry was never designed to describe output quality.</p>
+<p>This post makes two claims. The first is that a scored judgement of output quality, what the AI engineering world calls an eval, is now part of the minimum telemetry for these systems. The second is that the score has to live in the same store as the trace, on the same record, for the signal to be usable in practice. I take the objections to both along the way and end with the questions I would put to any tool that claims to cover this.</p>
+<h2 id="the-assumption-that-made-operational-telemetry-sufficient">The assumption that made operational telemetry sufficient</h2>
+<p>It helps to be precise about what the last two generations of tooling answered, because the gap only shows up against that baseline.</p>
+<p><strong>The first generation</strong> gave us three pillars in three silos. Metrics in one system, logs in another, traces in a third, each with its own retention, query language and naming of services. Correlation was manual work: you opened three tabs, lined up timestamps and reasoned across them. I have written about what this looks like at scale in <a href="https://rnjn.in/articles/observability-theatre/">Observability Theatre</a>.</p>
+<p><strong>The second generation</strong> fixed the data model with wide events, high cardinality and one store you could ask arbitrary questions of. Instead of pre-aggregating into dashboards you kept the raw event with every attribute attached and sliced it at query time, so a question like which customer saw the slow path on which deploy in which region became a single query rather than a day of work. Most serious teams are on this generation or moving to it.</p>
+<p>Both generations answered the same question, which is what the system did: latency, errors, saturation, the call graph and the attributes on the request. Neither asked whether the output was any good, and neither needed to, because of an assumption underneath both that was rarely stated.</p>
+<p>The assumption is this: <strong>for deterministic code, operational correctness implies output correctness.</strong> The output is a pure function of tested code and its inputs, so if the function ran to completion without error, the output is what the tests said it would be. A 200 in 80ms therefore works, transitively, as a correctness signal, and every dashboard built on these generations relies on that transitivity.</p>
+<p>That is why observability could afford to ignore the content of responses. The content was covered upstream by the test suite, the type checker and code review, and observability only had to confirm that the covered code ran.</p>
+<h2 id="why-the-assumption-no-longer-holds">Why the assumption no longer holds</h2>
+<p>A model call is not a pure function of tested code. Its output depends on weights you do not control, on sampling you cannot reproduce, and on inputs that are natural language rather than typed structures. Retrieval adds a second source of variance, since the same question returns different context depending on what was indexed and when. An agent loop compounds both, because each step’s output becomes the next step’s input and the path through the loop is itself decided at runtime.</p>
+<p>The practical consequence is that <strong>operational correctness no longer implies output correctness.</strong> A call can complete with a 200 in 1.4 seconds at a cost of 3,200 tokens and still have returned a response that is wrong, off-policy or fabricated, and there is no error to catch because, from the system’s point of view, nothing failed.</p>
+<p>This is the ordinary failure shape of these components rather than an edge case. Three examples, each drawn from teams running these systems and each invisible to standard telemetry:</p>
+<p><strong>A provider changes the model behind a stable API name.</strong> The endpoint, the latency profile and the status codes are unchanged. The tone shifts enough that a formatting instruction in the system prompt stops being followed for a fraction of requests, and the first report of it comes from a customer.</p>
+<p><strong>A reindex changes what retrieval returns.</strong> Nothing in the request path errors. The retrieved chunks are shorter than before, the model answers from less context and the answers get vaguer, while every retrieval span stays green. The quality drop shows up as a slow decline in a satisfaction survey three weeks later.</p>
+<p><strong>A new customer segment arrives with a different vocabulary.</strong> The prompts were tuned on existing traffic. The new traffic phrases the same intents differently, the model misclassifies a share of them, and the misclassified requests are routed to the wrong tool, with throughput up, errors flat and the support queue filling.</p>
+<p>In each case the dashboards reported accurately that the system did what it was asked to do, and the thing that went wrong was never among the things they measured.</p>
+<p>A missing span or attribute would be a gap in coverage, which more instrumentation can close. This gap is different in kind, because the category of signal that would have caught these failures does not exist in the data model, and no query over existing telemetry can produce it.</p>
+<h2 id="the-missing-signal-is-a-score">The missing signal is a score</h2>
+<p>An eval is a scored judgement of an output against criteria you define: whether the answer was correct, whether it was grounded in the retrieved context, whether it stayed within policy, whether it picked the right tool. The scorer can be a deterministic check, a small classifier, a human on a sample, or another model acting as a judge. The form varies and the output is the same, a number or a label attached to a specific response.</p>
+<p>The AI engineering community treats evals as a testing concern. You build a dataset, run your prompt against it and compare scores before and after a change. That is useful, and I am not arguing against it, but it frames the score as something that happens in a harness, before release, on inputs you chose.</p>
+<p>The framing I am proposing is different. <strong>The score is an attribute of the request.</strong> It belongs on the span, next to latency, status and token count, for the same reason those belong there: it describes what happened on this request, in production, for this user. Without it, the record of the request is complete on every dimension except the one that matters most for this class of system.</p>
+<p>The objections to this are predictable, and most of them are right as far as they go.</p>
+<p><strong>Judges are noisy.</strong> A model grading a model is not ground truth, and a noisy instrument still gives you more than the absence of one. Calibrate the judge against a human-labelled sample, track its agreement rate, and treat the score as a trend rather than a verdict on any single response. Latency percentiles are handled the same way, in that nobody pages on one slow request and everybody pages when the p99 moves.</p>
+<p><strong>This belongs in CI.</strong> Offline evals score the traffic you predicted, and production carries the traffic you did not. The provider swap, the reindex and the new customer segment above would all have passed a CI eval suite, because the suite was built on the old model, the old index and the old vocabulary. Both are needed, and the production side is the one most teams do not yet have.</p>
+<p><strong>SREs do not want to own prompt quality.</strong> They should not have to. The SRE owns the signal and the alert, the same way they own error rate without owning the business logic that produces errors. When the quality score drops, the page goes to whoever owns the prompt, the retrieval pipeline or the agent, exactly as a latency page goes to the service owner. That division of labour, an operational signal routed to whoever can fix the cause, already exists for every other SLI.</p>
+<p><strong>It is expensive.</strong> A judge call per request at production volume is real money, as is a trace per request, and the same controls apply. Sample the scoring the way you sample traces, score every request on high-value paths and a fraction elsewhere, and use cheap deterministic checks wherever a model judge is more than the question needs. The cost is a tuning problem of the kind teams already handle for trace sampling.</p>
+<h2 id="where-the-score-has-to-live">Where the score has to live</h2>
+<p>If you accept that the score is a signal, the next question is where it goes. I want to concede something before arguing, because the honest version of this argument is narrower than the one vendors make.</p>
+<p><strong>“One platform” is vendor language.</strong> Every observability vendor now sells an eval product, every eval vendor now sells tracing, and each will tell you the answer is to buy everything from them. Most teams I talk to already have an APM subscription and a separate eval tool, and the question they ask, which is what is actually wrong with that arrangement, deserves a direct answer.</p>
+<p>The actual requirement is <strong>one data plane</strong>: the score and the trace on the same record, keyed by the same identity, subject to the same sampling decision and retained for the same period. Whether one vendor or two provides that is secondary to whether the join exists in the store or has to be rebuilt by a person after the fact.</p>
+<p>There are three reasons the join has to be in the store, in roughly the order they tend to move people.</p>
+<p><strong>The useful questions are joint questions.</strong> The questions worth asking about a probabilistic system almost always combine quality with something operational. Did answer quality drop for requests where retrieval latency crossed 400ms? Did the score dip start at the deploy, at the model-version change, or when the traffic mix shifted? Which tool-call sequence in the agent loop produces the low-scored responses? Each of these needs the quality attribute and the operational attributes on the same row. With two tools you have two records about the same request, with different identifiers, different sampling and different retention, and the join happens in a notebook, after the incident, by hand. That is the first-generation problem again, a human correlating across silos, with evals as a fourth silo.</p>
+<p><strong>The judge needs the trace.</strong> A score computed from the prompt and the completion alone is grading in a vacuum, because whether an answer was good depends on what was retrieved, what the agent did in earlier steps and what the user had already been told. All of that context is already in the trace. A standalone eval tool either sees none of it or reconstructs a partial copy through its own instrumentation, which means paying ingest twice for the same spans and still getting a weaker judgement than the full trace allows.</p>
+<p><strong>Quality SLOs need the SLO machinery.</strong> Once a team accepts quality as a signal, someone will want to set an objective on it, such as 95% of support responses scoring above threshold over a rolling window. That implies an error budget, a burn rate and a page when the budget is consumed, and all of that machinery lives in the observability platform. If the scores live elsewhere, the quality SLO becomes a dashboard someone checks on Fridays rather than an objective anyone is on call for.</p>
+<h3 id="the-practical-form">The practical form</h3>
+<p>None of this requires anything exotic. Scores land as attributes on the span, or as events on the trace, with the trace ID as the key. The <a href="https://opentelemetry.io/docs/specs/semconv/gen-ai/">OpenTelemetry GenAI semantic conventions</a> are converging on this shape for model calls, tool calls and retrieval, and evaluation attributes are the natural extension. The grader can be whatever you like, including a dedicated eval product, as long as it emits a score that is written to the trace, where you already query, alert and set objectives.</p>
+<p>The grader and the store are separable, which is why a dedicated eval tool and an existing trace store can coexist, provided only one of them holds the record.</p>
+<h3 id="the-trap-runs-both-ways">The trap runs both ways</h3>
+<p>This becomes a platform question in practice because neither of the tools most teams already own will do this gracefully. The APM vendor would rather sell its own eval product than ingest a third party’s scores as first-class signals, and the eval vendor would rather sell its own tracing than emit into yours. Both are optimising for lock-in from opposite sides of the same record.</p>
+<p>The defence is to refuse any vendor, on either side, that will not let the score and the trace share a record on open conventions.</p>
+<h2 id="what-to-ask-of-a-tool">What to ask of a tool</h2>
+<p>If you are evaluating tools, or re-evaluating the ones you have, these questions separate a product that treats quality as a signal from one that attaches an eval feature to a trace viewer. They apply equally to the APM side and the eval side.</p>
+<ol>
+<li>Can a score produced by a third-party grader land natively on a span, as a first-class attribute, without going through the vendor’s own eval product?</li>
+<li>Can you alert on that score the way you alert on any other SLI, with the same objective, error budget and paging path?</li>
+<li>Can you query the score against any other attribute on the request, in the same place and the same query, without exporting to a notebook?</li>
+<li>Does it do this over OpenTelemetry conventions, so the instrumentation survives a change of vendor on either side?</li>
+<li>What does it cost to keep both the trace and the score at the sampling rate you actually need, and does the vendor’s pricing push you to sample one of them away?</li>
+</ol>
+<p>A tool that answers yes to the first four and gives a straight answer to the fifth is treating quality as telemetry. An answer of “use our eval product instead” to any of them means the quality signal will only ever be as portable as that product.</p>
+<h2 id="closing">Closing</h2>
+<p>The argument reduces to one sentence: the set of signals that constitutes observability has changed, because the assumption that let us ignore output quality no longer holds for a growing share of the request path.</p>
+<p>The first generation changed where the data lived and the second changed its shape. If this one changes what counts as a signal at all, is that a feature, or is it Observability 3.0?</p>
+
+    </article>
+  </main>
+
+  <footer>
+    <div>
+      <p class="f6 gray mt6 lh-copy">
+        
+      </p>
+    </div>
+  </footer>
+  
+  <script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.14.2/highlight.min.js"></script>
+
+<script>
+  hljs.initHighlightingOnLoad();
+</script>
+
+
+
+  </body>
+</html>
