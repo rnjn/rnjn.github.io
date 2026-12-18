@@ -2,36 +2,38 @@
 
 > Ranjan Sakalley writes about engineering leadership, reliability and observability, and builds open source tools for developers.
 
+Every article is available as Markdown at its URL followed by index.md. The links below point to those Markdown versions. The full text of all articles is at https://rnjn.in/llms-full.txt
+
 ## Articles
 
-- [Observability Needs a Quality Signal](https://rnjn.in/articles/observability-needs-a-quality-signal/): Systems with model calls can pass every metric while returning wrong answers. Why an eval score belongs in observability telemetry, on the same record as the trace.
-- [Make Certificate Expiry Boring](https://rnjn.in/articles/make-certificate-expiry-boring/): How to treat TLS certificate expiry as an operational signal: where certificates live, how to monitor expiry across Kubernetes, VMs and cloud services, and how to alert early.
-- [Guardrails Over Governance](https://rnjn.in/articles/guardrails-over-governance/): Why adding process fails as engineering teams grow, and how automated guardrails, visible principles and reversible decisions keep control without killing judgement.
-- [Don't Outsource Reliability](https://rnjn.in/articles/dont-outsource-reliability/): What goes wrong when a startup leaves reliability to one infra engineer, the early warning signs, and how to make it a shared engineering responsibility.
-- [Effective Warroom Management](https://rnjn.in/articles/effective-warroom-management/): A practical guide to running incident war rooms: how to start one, the roles to assign, the etiquette to follow and the practices that work under pressure.
-- [On Unified Observability](https://rnjn.in/articles/unified-observability/): Why fragmented monitoring tools slow engineering teams down as they grow, and what unified observability changes for incident resolution, cognitive load and cost.
-- [Observability Theatre](https://rnjn.in/articles/observability-theatre/): Observability theatre is the expensive illusion of system visibility without its substance. The symptoms, why organisations end up there and how to get out.
-- [Risks of Cross Functional Team Structure](https://rnjn.in/articles/risks-of-cross-functional-team-structure/): Cross-functional pods speed up execution but bring risks: dependencies between teams, repeated common work and dual reporting. What each looks like and how to handle it.
-- [How do you (technically) find if you are overstaffed or understaffed? ](https://rnjn.in/articles/how-to-find-if-you-are-overstaffed-or-understaffed/): A method for judging whether an engineering team is overstaffed or understaffed, using work queues, inventory and staffing cost per unit of sale.
-- [Product Engineering TODOs for Startup Leaders](https://rnjn.in/articles/product-engineering-todos-for-series-a-leaders/): Product engineering decisions that founders and engineering leaders should get right after Series A, from culture and hiring to org structure and job ladders.
-- [The Ringelmann Effect](https://rnjn.in/articles/the-ringelmann-effect/): The Ringelmann effect is the tendency of individuals to become less productive as their group grows. Examples from work and how to deal with it.
-- [Learnings from implementing OKRs](https://rnjn.in/articles/learnings-about-okrs/): Lessons from implementing OKRs: how to design objectives and key results, why a regular rhythm matters and why frequent changes hurt.
-- [Getting Back to Work Post Paternity Leave](https://rnjn.in/articles/getting-back-to-work-post-paternity-leave/): A letter to a friend who has just become a father, on what to expect when returning to work after paternity leave.
-- [Goal based performance and progress tracking](https://rnjn.in/articles/set-specific-goals-and-iterate/): A goal-based approach to employee performance: set clear expectations with specific, measurable goals and track progress against them. Includes a template.
-- [Books that help understanding and building productive teams](https://rnjn.in/articles/books-that-help-in-team-building/): A reading list of the books that shaped how I understand and build productive teams, with a note on what each one taught me.
-- [On Postels Law and Managing Change](https://rnjn.in/articles/on-postels-law-and-managing-change/): What Postel's law means for web services that receive messages with unknown fields, and how to manage schema changes between producers and consumers.
-- [Pretty Python List Comprehensions](https://rnjn.in/articles/pretty-python-list-comprehensions/): A short example of formatting nested Python list comprehensions so that they stay readable.
-- [Introducing Automation to Large Team](https://rnjn.in/articles/introducing-automation-to-large-team/): How to introduce test automation on a large project that is already under way, starting with a minimal smoke test suite.
-- [Why is test automation the backbone of Continuous Delivery?](https://rnjn.in/articles/why-test-automation-is-backbone-of-cd/): Why continuous delivery depends on test automation: the effort of verifying software grows with every feature, and automation keeps delivery time in check.
-- [Who Should Write Functional Tests?](https://rnjn.in/articles/who-should-write-functional-tests/): Functional test code is often treated as a second-class citizen. How developers and testers should share ownership of it, and why that keeps a test suite maintainable.
-- [Why Teams Lose Faith in their Functional Automation suite?](https://rnjn.in/articles/why-teams-lose-faith-in-functional-automation/): The main reasons a delivery team stops trusting its functional automation suite, starting with non-deterministic tests and too many failures.
-- [Is Your Functional Suite Done Right?](https://rnjn.in/articles/is-your-functional-suite-done-right/): Common problems with functional test suites on large projects, such as view tests in the wrong place and slow feedback, and how to fix them.
+- [Observability Needs a Quality Signal](https://rnjn.in/articles/observability-needs-a-quality-signal/index.md): Systems with model calls can pass every metric while returning wrong answers. Why an eval score belongs in observability telemetry, on the same record as the trace.
+- [Make Certificate Expiry Boring](https://rnjn.in/articles/make-certificate-expiry-boring/index.md): How to treat TLS certificate expiry as an operational signal: where certificates live, how to monitor expiry across Kubernetes, VMs and cloud services, and how to alert early.
+- [Guardrails Over Governance](https://rnjn.in/articles/guardrails-over-governance/index.md): Why adding process fails as engineering teams grow, and how automated guardrails, visible principles and reversible decisions keep control without killing judgement.
+- [Don't Outsource Reliability](https://rnjn.in/articles/dont-outsource-reliability/index.md): What goes wrong when a startup leaves reliability to one infra engineer, the early warning signs, and how to make it a shared engineering responsibility.
+- [Effective Warroom Management](https://rnjn.in/articles/effective-warroom-management/index.md): A practical guide to running incident war rooms: how to start one, the roles to assign, the etiquette to follow and the practices that work under pressure.
+- [On Unified Observability](https://rnjn.in/articles/unified-observability/index.md): Why fragmented monitoring tools slow engineering teams down as they grow, and what unified observability changes for incident resolution, cognitive load and cost.
+- [Observability Theatre](https://rnjn.in/articles/observability-theatre/index.md): Observability theatre is the expensive illusion of system visibility without its substance. The symptoms, why organisations end up there and how to get out.
+- [Risks of Cross Functional Team Structure](https://rnjn.in/articles/risks-of-cross-functional-team-structure/index.md): Cross-functional pods speed up execution but bring risks: dependencies between teams, repeated common work and dual reporting. What each looks like and how to handle it.
+- [How do you (technically) find if you are overstaffed or understaffed? ](https://rnjn.in/articles/how-to-find-if-you-are-overstaffed-or-understaffed/index.md): A method for judging whether an engineering team is overstaffed or understaffed, using work queues, inventory and staffing cost per unit of sale.
+- [Product Engineering TODOs for Startup Leaders](https://rnjn.in/articles/product-engineering-todos-for-series-a-leaders/index.md): Product engineering decisions that founders and engineering leaders should get right after Series A, from culture and hiring to org structure and job ladders.
+- [The Ringelmann Effect](https://rnjn.in/articles/the-ringelmann-effect/index.md): The Ringelmann effect is the tendency of individuals to become less productive as their group grows. Examples from work and how to deal with it.
+- [Learnings from implementing OKRs](https://rnjn.in/articles/learnings-about-okrs/index.md): Lessons from implementing OKRs: how to design objectives and key results, why a regular rhythm matters and why frequent changes hurt.
+- [Getting Back to Work Post Paternity Leave](https://rnjn.in/articles/getting-back-to-work-post-paternity-leave/index.md): A letter to a friend who has just become a father, on what to expect when returning to work after paternity leave.
+- [Goal based performance and progress tracking](https://rnjn.in/articles/set-specific-goals-and-iterate/index.md): A goal-based approach to employee performance: set clear expectations with specific, measurable goals and track progress against them. Includes a template.
+- [Books that help understanding and building productive teams](https://rnjn.in/articles/books-that-help-in-team-building/index.md): A reading list of the books that shaped how I understand and build productive teams, with a note on what each one taught me.
+- [On Postels Law and Managing Change](https://rnjn.in/articles/on-postels-law-and-managing-change/index.md): What Postel's law means for web services that receive messages with unknown fields, and how to manage schema changes between producers and consumers.
+- [Pretty Python List Comprehensions](https://rnjn.in/articles/pretty-python-list-comprehensions/index.md): A short example of formatting nested Python list comprehensions so that they stay readable.
+- [Introducing Automation to Large Team](https://rnjn.in/articles/introducing-automation-to-large-team/index.md): How to introduce test automation on a large project that is already under way, starting with a minimal smoke test suite.
+- [Why is test automation the backbone of Continuous Delivery?](https://rnjn.in/articles/why-test-automation-is-backbone-of-cd/index.md): Why continuous delivery depends on test automation: the effort of verifying software grows with every feature, and automation keeps delivery time in check.
+- [Who Should Write Functional Tests?](https://rnjn.in/articles/who-should-write-functional-tests/index.md): Functional test code is often treated as a second-class citizen. How developers and testers should share ownership of it, and why that keeps a test suite maintainable.
+- [Why Teams Lose Faith in their Functional Automation suite?](https://rnjn.in/articles/why-teams-lose-faith-in-functional-automation/index.md): The main reasons a delivery team stops trusting its functional automation suite, starting with non-deterministic tests and too many failures.
+- [Is Your Functional Suite Done Right?](https://rnjn.in/articles/is-your-functional-suite-done-right/index.md): Common problems with functional test suites on large projects, such as view tests in the wrong place and slow feedback, and how to fix them.
 
 ## Glossary
 
-- [Boehm's Law](https://rnjn.in/glossary/boehms-law/): Boehm's law states that the cost of finding and fixing a defect grows exponentially with time. The engineering practices that follow from it.
-- [If It Hurts, Do It More Often](https://rnjn.in/glossary/if-it-hurts-do-it-more-often/): If it hurts, do it more often: the principle behind continuous integration, with examples of what to do more often.
-- [Iterative Improvement](https://rnjn.in/glossary/iterative-improvement/): Iterative improvement is the basis of agile methods: experiment, observe and course correct, following the scientific method.
+- [Boehm's Law](https://rnjn.in/glossary/boehms-law/index.md): Boehm's law states that the cost of finding and fixing a defect grows exponentially with time. The engineering practices that follow from it.
+- [If It Hurts, Do It More Often](https://rnjn.in/glossary/if-it-hurts-do-it-more-often/index.md): If it hurts, do it more often: the principle behind continuous integration, with examples of what to do more often.
+- [Iterative Improvement](https://rnjn.in/glossary/iterative-improvement/index.md): Iterative improvement is the basis of agile methods: experiment, observe and course correct, following the scientific method.
 
 ## Forge
 
@@ -48,5 +50,5 @@ Open source tools, listed at https://rnjn.in/forge/
 
 ## About
 
-- [About Ranjan Sakalley](https://rnjn.in/about/)
+- [About Ranjan Sakalley](https://rnjn.in/about/index.md)
 - [Talks](https://rnjn.in/talks/)
