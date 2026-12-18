@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="128" height="128" role="img" aria-label="rextina">
+  <title>rextina</title>
+  <rect width="64" height="64" rx="14" fill="#24283b"/>
+  <path d="M15 22 L27 32 L15 42" fill="none" stroke="#7aa2f7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="31" y="39" width="16" height="4" rx="2" fill="#c0caf5"/>
+  <circle cx="46" cy="19" r="7" fill="#ff9e64"/>
+</svg>
