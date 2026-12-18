@@ -6,36 +6,27 @@
   <head>
     <meta charset="utf-8" />
 
-    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
-<meta name="description" content="" />
-<meta name="HandheldFriendly" content="True" />
-<meta name="MobileOptimized" content="320" />
-<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-
-
-<meta name="keywords" content="">
-
-
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="If it hurts, do it more often: the principle behind continuous integration, with examples of what to do more often." />
+<meta name="author" content="Ranjan Sakalley" />
 <meta property="og:type" content="article" />
-<meta property="og:description" content="" />
 <meta property="og:title" content="If It Hurts, Do It More Often" />
-<meta property="og:site_name" content="🏡" />
-<meta property="og:image" content="" />
-<meta property="og:image:type" content="image/jpeg" />
-<meta property="og:image:width" content="" />
-<meta property="og:image:height" content="" />
+<meta property="og:description" content="If it hurts, do it more often: the principle behind continuous integration, with examples of what to do more often." />
+<meta property="og:site_name" content="Ranjan Sakalley" />
 <meta property="og:url" content="https://rnjn.in/glossary/if-it-hurts-do-it-more-often/" />
-<meta property="og:locale" content="en-us" />
-<meta property="article:published_time" content="2020-07-02
-" /> <meta property="article:modified_time" content="2020-07-02
-" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:image" content="https://rnjn.in/glossary/exponential-complexity.png" />
+<meta property="og:image:width" content="550" />
+<meta property="og:image:height" content="408" />
+<meta property="article:published_time" content="2020-07-02T08:36:09&#43;05:30" />
+<meta property="article:modified_time" content="2020-07-02T08:36:09&#43;05:30" />
+<meta property="article:author" content="https://rnjn.in/about/" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@rnjn" />
+<meta name="twitter:creator" content="@rnjn" />
 
 
-
-
-
-
-    <title>If It Hurts, Do It More Often</title>
+    <title>If It Hurts, Do It More Often | Ranjan Sakalley</title>
     <link rel="canonical" href="https://rnjn.in/glossary/if-it-hurts-do-it-more-often/" />
 
 
@@ -71,25 +62,14 @@
         }
       </script>
 
-
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-3R801NES6J"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-3R801NES6J');
-</script>
-
-
 <link rel="stylesheet" href="https://rnjn.in/stylesheets/style.css">
+
     <link rel="shortcut icon" href="../../favicon.ico" type="image/x-icon" />
-    <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
-
-<link rel="stylesheet" href="https://rnjn.in/stylesheets/style.css">
+    
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","author":{"@id":"https://rnjn.in/about/#person","@type":"Person","name":"Ranjan Sakalley","sameAs":["https://www.linkedin.com/in/rnjns/","https://github.com/rnjn","https://twitter.com/rnjn","https://www.goodreads.com/user/show/235359-ranjan"],"url":"https://rnjn.in/about/"},"dateModified":"2020-07-02T08:36:09+05:30","datePublished":"2020-07-02T08:36:09+05:30","description":"If it hurts, do it more often: the principle behind continuous integration, with examples of what to do more often.","headline":"If It Hurts, Do It More Often","image":{"@type":"ImageObject","height":408,"url":"https://rnjn.in/glossary/exponential-complexity.png","width":550},"inLanguage":"en","mainEntityOfPage":"https://rnjn.in/glossary/if-it-hurts-do-it-more-often/","publisher":{"@id":"https://rnjn.in/about/#person","@type":"Person","name":"Ranjan Sakalley","sameAs":["https://www.linkedin.com/in/rnjns/","https://github.com/rnjn","https://twitter.com/rnjn","https://www.goodreads.com/user/show/235359-ranjan"],"url":"https://rnjn.in/about/"},"url":"https://rnjn.in/glossary/if-it-hurts-do-it-more-often/","wordCount":163}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://rnjn.in/","name":"Home","position":1},{"@type":"ListItem","item":"https://rnjn.in/glossary/","name":"Glossaries","position":2},{"@type":"ListItem","item":"https://rnjn.in/glossary/if-it-hurts-do-it-more-often/","name":"If It Hurts, Do It More Often","position":3}]}</script>
 
   </head>
-
 
 <body
   lang="en-us"
@@ -110,6 +90,7 @@
 
   <main id="main" class="mt5" role="main">
     <h1 itemprop="name" id="title">If It Hurts, Do It More Often</h1>
+    
 
     
 
@@ -126,9 +107,11 @@
 <li>build and test changes incrementally (<a href="../boehms-law"><em>Boehm&rsquo;s law</em></a>)</li>
 </ul>
 <p>As you can see, the value of following this tenet is high when complexity grows exponentially with time.</p>
-<p><img src="../exponential-complexity.png" alt="Exponential complexity"></p>
+<p><img src="../exponential-complexity.png" alt="Exponential complexity" width="550" height="408" fetchpriority="high" decoding="async" />
+</p>
 <p>Once you start acting on reducing the complexity often or with every change, these increment complexity reviews stunt the growth of complexity.</p>
-<p><img src="../dampened-complexity.png" alt="Dampened growth of complexity"></p>
+<p><img src="../dampened-complexity.png" alt="Dampened growth of complexity" width="550" height="398" loading="lazy" decoding="async" />
+</p>
 
     </article>
   </main>

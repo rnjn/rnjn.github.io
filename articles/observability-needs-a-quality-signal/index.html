@@ -6,36 +6,27 @@
   <head>
     <meta charset="utf-8" />
 
-    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
-<meta name="description" content="" />
-<meta name="HandheldFriendly" content="True" />
-<meta name="MobileOptimized" content="320" />
-<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-
-
-<meta name="keywords" content="">
-
-
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Systems with model calls can pass every metric while returning wrong answers. Why an eval score belongs in observability telemetry, on the same record as the trace." />
+<meta name="author" content="Ranjan Sakalley" />
 <meta property="og:type" content="article" />
-<meta property="og:description" content="" />
 <meta property="og:title" content="Observability Needs a Quality Signal" />
-<meta property="og:site_name" content="🏡" />
-<meta property="og:image" content="" />
-<meta property="og:image:type" content="image/jpeg" />
-<meta property="og:image:width" content="" />
-<meta property="og:image:height" content="" />
+<meta property="og:description" content="Systems with model calls can pass every metric while returning wrong answers. Why an eval score belongs in observability telemetry, on the same record as the trace." />
+<meta property="og:site_name" content="Ranjan Sakalley" />
 <meta property="og:url" content="https://rnjn.in/articles/observability-needs-a-quality-signal/" />
-<meta property="og:locale" content="en-us" />
-<meta property="article:published_time" content="2026-12-01
-" /> <meta property="article:modified_time" content="2026-12-01
-" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:image" content="https://rnjn.in/articles/og/quality-signal.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="669" />
+<meta property="article:published_time" content="2026-12-01T08:08:48&#43;05:30" />
+<meta property="article:modified_time" content="2026-12-01T08:08:48&#43;05:30" />
+<meta property="article:author" content="https://rnjn.in/about/" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@rnjn" />
+<meta name="twitter:creator" content="@rnjn" />
 
 
-
-
-
-
-    <title>Observability Needs a Quality Signal</title>
+    <title>Observability Needs a Quality Signal | Ranjan Sakalley</title>
     <link rel="canonical" href="https://rnjn.in/articles/observability-needs-a-quality-signal/" />
 
 
@@ -71,25 +62,14 @@
         }
       </script>
 
-
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-3R801NES6J"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-3R801NES6J');
-</script>
-
-
 <link rel="stylesheet" href="https://rnjn.in/stylesheets/style.css">
+
     <link rel="shortcut icon" href="../../favicon.ico" type="image/x-icon" />
-    <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
-
-<link rel="stylesheet" href="https://rnjn.in/stylesheets/style.css">
+    
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@id":"https://rnjn.in/about/#person","@type":"Person","name":"Ranjan Sakalley","sameAs":["https://www.linkedin.com/in/rnjns/","https://github.com/rnjn","https://twitter.com/rnjn","https://www.goodreads.com/user/show/235359-ranjan"],"url":"https://rnjn.in/about/"},"dateModified":"2026-12-01T08:08:48+05:30","datePublished":"2026-12-01T08:08:48+05:30","description":"Systems with model calls can pass every metric while returning wrong answers. Why an eval score belongs in observability telemetry, on the same record as the trace.","headline":"Observability Needs a Quality Signal","image":{"@type":"ImageObject","height":669,"url":"https://rnjn.in/articles/og/quality-signal.jpg","width":1200},"inLanguage":"en","mainEntityOfPage":"https://rnjn.in/articles/observability-needs-a-quality-signal/","publisher":{"@id":"https://rnjn.in/about/#person","@type":"Person","name":"Ranjan Sakalley","sameAs":["https://www.linkedin.com/in/rnjns/","https://github.com/rnjn","https://twitter.com/rnjn","https://www.goodreads.com/user/show/235359-ranjan"],"url":"https://rnjn.in/about/"},"url":"https://rnjn.in/articles/observability-needs-a-quality-signal/","wordCount":2428}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://rnjn.in/","name":"Home","position":1},{"@type":"ListItem","item":"https://rnjn.in/articles/","name":"Articles","position":2},{"@type":"ListItem","item":"https://rnjn.in/articles/observability-needs-a-quality-signal/","name":"Observability Needs a Quality Signal","position":3}]}</script>
 
   </head>
-
 
 <body
   lang="en-us"
@@ -110,6 +90,13 @@
 
   <main id="main" class="mt5" role="main">
     <h1 itemprop="name" id="title">Observability Needs a Quality Signal</h1>
+    
+    <p class="byline f6 gray">
+      By <a href="../../about/" rel="author" itemprop="author">Ranjan Sakalley</a>
+      &middot;
+      <time datetime="2026-12-01" itemprop="datePublished">1 December 2026</time>
+    </p>
+    
 
     
     <div class="toc">
@@ -128,7 +115,8 @@
     
 
     <article itemprop="articleBody" id="content" class="w-90 lh-copy">
-      <p><img src="../quality-signal.png" alt="Observability needs a quality signal"></p>
+      <p><img src="../quality-signal.webp" alt="Observability needs a quality signal" width="1600" height="894" fetchpriority="high" decoding="async" />
+</p>
 <p>Observability tells you what a system did. For most of its history that was enough, because for deterministic code what a system did determined whether its output was correct. A request that ran to completion and returned 200 in 80ms had, by construction, produced the output the tests had already verified.</p>
 <p>That stopped being true once model calls, retrieval steps and agent loops entered the request path. A system with probabilistic components can pass every metric you collect while returning wrong answers, and nothing in the telemetry records the difference, because the telemetry was never designed to describe output quality.</p>
 <p>This post makes two claims. The first is that a scored judgement of output quality, what the AI engineering world calls an eval, is now part of the minimum telemetry for these systems. The second is that the score has to live in the same store as the trace, on the same record, for the signal to be usable in practice. I take the objections to both along the way and end with the questions I would put to any tool that claims to cover this.</p>

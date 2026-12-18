@@ -6,36 +6,27 @@
   <head>
     <meta charset="utf-8" />
 
-    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
-<meta name="description" content="" />
-<meta name="HandheldFriendly" content="True" />
-<meta name="MobileOptimized" content="320" />
-<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-
-
-<meta name="keywords" content="">
-
-
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="A method for judging whether an engineering team is overstaffed or understaffed, using work queues, inventory and staffing cost per unit of sale." />
+<meta name="author" content="Ranjan Sakalley" />
 <meta property="og:type" content="article" />
-<meta property="og:description" content="" />
 <meta property="og:title" content="How do you (technically) find if you are overstaffed or understaffed? " />
-<meta property="og:site_name" content="🏡" />
-<meta property="og:image" content="" />
-<meta property="og:image:type" content="image/jpeg" />
-<meta property="og:image:width" content="" />
-<meta property="og:image:height" content="" />
+<meta property="og:description" content="A method for judging whether an engineering team is overstaffed or understaffed, using work queues, inventory and staffing cost per unit of sale." />
+<meta property="og:site_name" content="Ranjan Sakalley" />
 <meta property="og:url" content="https://rnjn.in/articles/how-to-find-if-you-are-overstaffed-or-understaffed/" />
-<meta property="og:locale" content="en-us" />
-<meta property="article:published_time" content="2022-11-21
-" /> <meta property="article:modified_time" content="2022-11-21
-" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:image" content="https://rnjn.in/articles/Queues.png" />
+<meta property="og:image:width" content="802" />
+<meta property="og:image:height" content="176" />
+<meta property="article:published_time" content="2022-11-21T14:58:44&#43;05:30" />
+<meta property="article:modified_time" content="2022-11-21T14:58:44&#43;05:30" />
+<meta property="article:author" content="https://rnjn.in/about/" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@rnjn" />
+<meta name="twitter:creator" content="@rnjn" />
 
 
-
-
-
-
-    <title>How do you (technically) find if you are overstaffed or understaffed? </title>
+    <title>How do you (technically) find if you are overstaffed or understaffed?  | Ranjan Sakalley</title>
     <link rel="canonical" href="https://rnjn.in/articles/how-to-find-if-you-are-overstaffed-or-understaffed/" />
 
 
@@ -71,25 +62,14 @@
         }
       </script>
 
-
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-3R801NES6J"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-3R801NES6J');
-</script>
-
-
 <link rel="stylesheet" href="https://rnjn.in/stylesheets/style.css">
+
     <link rel="shortcut icon" href="../../favicon.ico" type="image/x-icon" />
-    <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
-
-<link rel="stylesheet" href="https://rnjn.in/stylesheets/style.css">
+    
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@id":"https://rnjn.in/about/#person","@type":"Person","name":"Ranjan Sakalley","sameAs":["https://www.linkedin.com/in/rnjns/","https://github.com/rnjn","https://twitter.com/rnjn","https://www.goodreads.com/user/show/235359-ranjan"],"url":"https://rnjn.in/about/"},"dateModified":"2022-11-21T14:58:44+05:30","datePublished":"2022-11-21T14:58:44+05:30","description":"A method for judging whether an engineering team is overstaffed or understaffed, using work queues, inventory and staffing cost per unit of sale.","headline":"How do you (technically) find if you are overstaffed or understaffed? ","image":{"@type":"ImageObject","height":176,"url":"https://rnjn.in/articles/Queues.png","width":802},"inLanguage":"en","mainEntityOfPage":"https://rnjn.in/articles/how-to-find-if-you-are-overstaffed-or-understaffed/","publisher":{"@id":"https://rnjn.in/about/#person","@type":"Person","name":"Ranjan Sakalley","sameAs":["https://www.linkedin.com/in/rnjns/","https://github.com/rnjn","https://twitter.com/rnjn","https://www.goodreads.com/user/show/235359-ranjan"],"url":"https://rnjn.in/about/"},"url":"https://rnjn.in/articles/how-to-find-if-you-are-overstaffed-or-understaffed/","wordCount":2187}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://rnjn.in/","name":"Home","position":1},{"@type":"ListItem","item":"https://rnjn.in/articles/","name":"Articles","position":2},{"@type":"ListItem","item":"https://rnjn.in/articles/how-to-find-if-you-are-overstaffed-or-understaffed/","name":"How do you (technically) find if you are overstaffed or understaffed? ","position":3}]}</script>
 
   </head>
-
 
 <body
   lang="en-us"
@@ -110,6 +90,13 @@
 
   <main id="main" class="mt5" role="main">
     <h1 itemprop="name" id="title">How do you (technically) find if you are overstaffed or understaffed? </h1>
+    
+    <p class="byline f6 gray">
+      By <a href="../../about/" rel="author" itemprop="author">Ranjan Sakalley</a>
+      &middot;
+      <time datetime="2022-11-21" itemprop="datePublished">21 November 2022</time>
+    </p>
+    
 
     
 
@@ -145,11 +132,13 @@
 <h2 id="identify-queues-and-size-of-inventory">Identify Queues and size of inventory</h2>
 <p>The 1st thing to do is to identify if your team is running efficiently. Not individuals, but teams. And we do that because team inefficiencies can muddle all the data and nothing we do after this step is usable beyond guesswork. And anyways, it&rsquo;s always better to know if your teams are working well, at whatever stage you are at or whatever financial situation you are facing, so that the actions you take are well informed.</p>
 <p>A product engineering team works on a queue of ideas or experiments. But internally there are many queues as depicted below. Once you visualise this, it is quite easy to spot where you are over or understaffed.</p>
-<p><img src="../Queues.png" alt="Queues for the product engineering team"></p>
+<p><img src="../Queues.png" alt="Queues for the product engineering team" width="802" height="176" fetchpriority="high" decoding="async" />
+</p>
 <p>Now, if your PMs are consistently creating more work than the engineers can consume, you have a staffing imbalance. You may do one of two things, depending on your plans and financial situation : you can either reduce the number of PMs or you can increase the number of engineers (please read the Mythical Man Month before doing this blindly). Whichever way you go, the focus should be on reducing the queues and inventory. One thing to add here is that you always need some slack in the system to ensure that variability in work, and cross team collaboration flows smoothly. Around 20% is advisable, but your mileage may vary.</p>
 <h2 id="manage-using-staffing-cost-per-unit-of-sale">Manage using Staffing cost per unit of sale</h2>
 <p>So let&rsquo;s assume that you have an idea of efficiency and you have an ideal-ish state of efficiency that you want to continue at, and you will keep an eye on the queues, we should move to another old school but effective method that helps understand staffing imbalance -  tie staff cost to your unit economics, add tolerances and measure how you are doing periodically. The ideal plot for a software product engineering team should look like the one below, the dark line (somewhat log growth); if the growth is linear then a business may not be viable.</p>
-<p><img src="../StaffCostPerUnitOfSale.png" alt="Staff cost per unit vs growth"></p>
+<p><img src="../StaffCostPerUnitOfSale.png" alt="Staff cost per unit vs growth" width="396" height="267" loading="lazy" decoding="async" />
+</p>
 <p>Consider that your key performance indicator is daily order count. If the staff cost per order increases or decreases within planned bounds, let&rsquo;s say +/- 10% range, then you don’t have to worry too much. If it grows above, then you have a reason to study where you are leaking. The question then arises, how do you plan for an ideal staff cost per unit number ? There are many approaches people use, unfortunately almost all approaches I have seen people use are local to their concern and type of business, since it depends a lot on what the work is, how staff is allocated, the mix of people and the location of the workforce. My suggestion is to always measure this and baseline against the last cycle, like in XP’s <a href="https://martinfowler.com/bliki/YesterdaysWeather.html">Yesterday’s weather</a> method of estimating capacity.</p>
 <p>This number or chart should ideally be used as an alert or alarm, a nudge to dig deeper to find the leak. Yet, if the number is out of bounds for a couple of cycles, you generally do have a problem at hand; either you are overstaffed or are not able to hire people. By walking through the value stream, you should get clarity on why this staff cost per unit is where it is. This value stream shouldn’t just be in a small department, like the product engineering microcosm, but the whole company’s value stream.</p>
 <p>For example, let&rsquo;s say you are building a feature, the value stream study for queues and inventories may include the following considerations -</p>

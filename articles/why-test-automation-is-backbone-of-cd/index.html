@@ -6,36 +6,24 @@
   <head>
     <meta charset="utf-8" />
 
-    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
-<meta name="description" content="" />
-<meta name="HandheldFriendly" content="True" />
-<meta name="MobileOptimized" content="320" />
-<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-
-
-<meta name="keywords" content="">
-
-
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Why continuous delivery depends on test automation: the effort of verifying software grows with every feature, and automation keeps delivery time in check." />
+<meta name="author" content="Ranjan Sakalley" />
 <meta property="og:type" content="article" />
-<meta property="og:description" content="" />
 <meta property="og:title" content="Why is test automation the backbone of Continuous Delivery?" />
-<meta property="og:site_name" content="🏡" />
-<meta property="og:image" content="" />
-<meta property="og:image:type" content="image/jpeg" />
-<meta property="og:image:width" content="" />
-<meta property="og:image:height" content="" />
+<meta property="og:description" content="Why continuous delivery depends on test automation: the effort of verifying software grows with every feature, and automation keeps delivery time in check." />
+<meta property="og:site_name" content="Ranjan Sakalley" />
 <meta property="og:url" content="https://rnjn.in/articles/why-test-automation-is-backbone-of-cd/" />
-<meta property="og:locale" content="en-us" />
-<meta property="article:published_time" content="2011-08-25
-" /> <meta property="article:modified_time" content="2011-08-25
-" />
+<meta property="og:locale" content="en_US" />
+<meta property="article:published_time" content="2011-08-25T16:13:37&#43;05:30" />
+<meta property="article:modified_time" content="2011-08-25T16:13:37&#43;05:30" />
+<meta property="article:author" content="https://rnjn.in/about/" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:site" content="@rnjn" />
+<meta name="twitter:creator" content="@rnjn" />
 
 
-
-
-
-
-    <title>Why is test automation the backbone of Continuous Delivery?</title>
+    <title>Why is test automation the backbone of Continuous Delivery? | Ranjan Sakalley</title>
     <link rel="canonical" href="https://rnjn.in/articles/why-test-automation-is-backbone-of-cd/" />
 
 
@@ -71,25 +59,14 @@
         }
       </script>
 
-
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-3R801NES6J"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-3R801NES6J');
-</script>
-
-
 <link rel="stylesheet" href="https://rnjn.in/stylesheets/style.css">
+
     <link rel="shortcut icon" href="../../favicon.ico" type="image/x-icon" />
-    <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
-
-<link rel="stylesheet" href="https://rnjn.in/stylesheets/style.css">
+    
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@id":"https://rnjn.in/about/#person","@type":"Person","name":"Ranjan Sakalley","sameAs":["https://www.linkedin.com/in/rnjns/","https://github.com/rnjn","https://twitter.com/rnjn","https://www.goodreads.com/user/show/235359-ranjan"],"url":"https://rnjn.in/about/"},"dateModified":"2011-08-25T16:13:37+05:30","datePublished":"2011-08-25T16:13:37+05:30","description":"Why continuous delivery depends on test automation: the effort of verifying software grows with every feature, and automation keeps delivery time in check.","headline":"Why is test automation the backbone of Continuous Delivery?","inLanguage":"en","mainEntityOfPage":"https://rnjn.in/articles/why-test-automation-is-backbone-of-cd/","publisher":{"@id":"https://rnjn.in/about/#person","@type":"Person","name":"Ranjan Sakalley","sameAs":["https://www.linkedin.com/in/rnjns/","https://github.com/rnjn","https://twitter.com/rnjn","https://www.goodreads.com/user/show/235359-ranjan"],"url":"https://rnjn.in/about/"},"url":"https://rnjn.in/articles/why-test-automation-is-backbone-of-cd/","wordCount":2271}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://rnjn.in/","name":"Home","position":1},{"@type":"ListItem","item":"https://rnjn.in/articles/","name":"Articles","position":2},{"@type":"ListItem","item":"https://rnjn.in/articles/why-test-automation-is-backbone-of-cd/","name":"Why is test automation the backbone of Continuous Delivery?","position":3}]}</script>
 
   </head>
-
 
 <body
   lang="en-us"
@@ -110,12 +87,18 @@
 
   <main id="main" class="mt5" role="main">
     <h1 itemprop="name" id="title">Why is test automation the backbone of Continuous Delivery?</h1>
+    
+    <p class="byline f6 gray">
+      By <a href="../../about/" rel="author" itemprop="author">Ranjan Sakalley</a>
+      &middot;
+      <time datetime="2011-08-25" itemprop="datePublished">25 August 2011</time>
+    </p>
+    
 
     
 
     <article itemprop="articleBody" id="content" class="w-90 lh-copy">
-      <p><em>Aug 25th, 2011</em></p>
-<p>Software testing and verification needs a careful and diligent process of impersonating an end user, trying various usages and input scenarios, comparing and asserting expected behaviours. Directly, the words “careful and diligent” invoke the idea of letting a computer program do the job. Automating certain programmable aspects of your test suite thus can help software delivery massively. In most of the projects that I have worked on, there were aspects of testing which could be automated, and then there were some that couldn’t. Nonetheless, my teams could rely heavily on our automation suite when we had one, and spend our energies testing aspects of the application we could not cover with automated functional tests. Also, automating tests helped us immensely to meet customer demands for quick changes, and subsequently reaching a stage where every build, even ones with very small changes went out tested and verified from our stable. As Jez rightly says in his excellent text about <a href="http://continuousdelivery.com/">Continuous Delivery</a>, automated tests “take delivery teams beyond basic continuous integration” and on to the path of continuous delivery. In fact, I believe they are of such paramount importance, that to prepare yourself for continuous delivery, you must invest in automation. In this text, I explain why I believe so.</p>
+      <p>Software testing and verification needs a careful and diligent process of impersonating an end user, trying various usages and input scenarios, comparing and asserting expected behaviours. Directly, the words “careful and diligent” invoke the idea of letting a computer program do the job. Automating certain programmable aspects of your test suite thus can help software delivery massively. In most of the projects that I have worked on, there were aspects of testing which could be automated, and then there were some that couldn’t. Nonetheless, my teams could rely heavily on our automation suite when we had one, and spend our energies testing aspects of the application we could not cover with automated functional tests. Also, automating tests helped us immensely to meet customer demands for quick changes, and subsequently reaching a stage where every build, even ones with very small changes went out tested and verified from our stable. As Jez rightly says in his excellent text about <a href="http://continuousdelivery.com/">Continuous Delivery</a>, automated tests “take delivery teams beyond basic continuous integration” and on to the path of continuous delivery. In fact, I believe they are of such paramount importance, that to prepare yourself for continuous delivery, you must invest in automation. In this text, I explain why I believe so.</p>
 <h3 id="how-much-does-it-cost-to-take-one-small-change-to-production">How much does it cost to take one small change to production?</h3>
 <p>As the complexity of software grows, the amount of effort verifying changes as well as features already built grows, at least linearly. This means that testing time is directly proportional to the number of test cases needed to verify correctness. Thus, adding new features means that testing either increases the time it takes a team to deliver software from the time development is complete, or it adds cost of delivery if the team adds more testers to cover the increased work (assuming all testing tasks are independent of each other). A lot of teams, and I have worked with some, tackle this by keeping a pool of testers working on “regression” suites throughout the length of a release verifying if new changes break already built functionality. This is not only costly, its ineffective, slow and error prone.</p>
 <p>Automating test scenarios where you can lets you cut this time/money it takes to verify if a user’s interaction with the application works as designed. At this point, let us assume that a reasonable number of your test scenarios can be automated, say 50%, as this is often the least bound in software projects.If your team can and does automate this set to a certain number of repeatable tests, it frees up people to concentrate more on immediate changes. Also, lets suppose that it takes as much as 3 hours to run your tests (it should take as less as possible, less than 20 minutes even). This directly impacts the amount of time it takes to push a build out to customers. Increasing the number of automated tests, and also investing in getting the test-run time down, your agility and ability to respond increases massively, while also reducing the cost. I explain this with some very simple numbers (taking an average case) below -</p>

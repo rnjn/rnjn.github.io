@@ -459,3 +459,12 @@ a:link {
   }
 
 } */
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.byline {
+  margin-top: 0;
+}

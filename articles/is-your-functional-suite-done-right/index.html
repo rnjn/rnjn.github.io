@@ -6,36 +6,24 @@
   <head>
     <meta charset="utf-8" />
 
-    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
-<meta name="description" content="" />
-<meta name="HandheldFriendly" content="True" />
-<meta name="MobileOptimized" content="320" />
-<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-
-
-<meta name="keywords" content="">
-
-
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Common problems with functional test suites on large projects, such as view tests in the wrong place and slow feedback, and how to fix them." />
+<meta name="author" content="Ranjan Sakalley" />
 <meta property="og:type" content="article" />
-<meta property="og:description" content="" />
 <meta property="og:title" content="Is Your Functional Suite Done Right?" />
-<meta property="og:site_name" content="🏡" />
-<meta property="og:image" content="" />
-<meta property="og:image:type" content="image/jpeg" />
-<meta property="og:image:width" content="" />
-<meta property="og:image:height" content="" />
+<meta property="og:description" content="Common problems with functional test suites on large projects, such as view tests in the wrong place and slow feedback, and how to fix them." />
+<meta property="og:site_name" content="Ranjan Sakalley" />
 <meta property="og:url" content="https://rnjn.in/articles/is-your-functional-suite-done-right/" />
-<meta property="og:locale" content="en-us" />
-<meta property="article:published_time" content="2009-02-10
-" /> <meta property="article:modified_time" content="2009-02-10
-" />
+<meta property="og:locale" content="en_US" />
+<meta property="article:published_time" content="2009-02-10T15:59:41&#43;05:30" />
+<meta property="article:modified_time" content="2009-02-10T15:59:41&#43;05:30" />
+<meta property="article:author" content="https://rnjn.in/about/" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:site" content="@rnjn" />
+<meta name="twitter:creator" content="@rnjn" />
 
 
-
-
-
-
-    <title>Is Your Functional Suite Done Right?</title>
+    <title>Is Your Functional Suite Done Right? | Ranjan Sakalley</title>
     <link rel="canonical" href="https://rnjn.in/articles/is-your-functional-suite-done-right/" />
 
 
@@ -71,25 +59,14 @@
         }
       </script>
 
-
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-3R801NES6J"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-3R801NES6J');
-</script>
-
-
 <link rel="stylesheet" href="https://rnjn.in/stylesheets/style.css">
+
     <link rel="shortcut icon" href="../../favicon.ico" type="image/x-icon" />
-    <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
-
-<link rel="stylesheet" href="https://rnjn.in/stylesheets/style.css">
+    
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@id":"https://rnjn.in/about/#person","@type":"Person","name":"Ranjan Sakalley","sameAs":["https://www.linkedin.com/in/rnjns/","https://github.com/rnjn","https://twitter.com/rnjn","https://www.goodreads.com/user/show/235359-ranjan"],"url":"https://rnjn.in/about/"},"dateModified":"2009-02-10T15:59:41+05:30","datePublished":"2009-02-10T15:59:41+05:30","description":"Common problems with functional test suites on large projects, such as view tests in the wrong place and slow feedback, and how to fix them.","headline":"Is Your Functional Suite Done Right?","inLanguage":"en","mainEntityOfPage":"https://rnjn.in/articles/is-your-functional-suite-done-right/","publisher":{"@id":"https://rnjn.in/about/#person","@type":"Person","name":"Ranjan Sakalley","sameAs":["https://www.linkedin.com/in/rnjns/","https://github.com/rnjn","https://twitter.com/rnjn","https://www.goodreads.com/user/show/235359-ranjan"],"url":"https://rnjn.in/about/"},"url":"https://rnjn.in/articles/is-your-functional-suite-done-right/","wordCount":1004}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://rnjn.in/","name":"Home","position":1},{"@type":"ListItem","item":"https://rnjn.in/articles/","name":"Articles","position":2},{"@type":"ListItem","item":"https://rnjn.in/articles/is-your-functional-suite-done-right/","name":"Is Your Functional Suite Done Right?","position":3}]}</script>
 
   </head>
-
 
 <body
   lang="en-us"
@@ -110,12 +87,18 @@
 
   <main id="main" class="mt5" role="main">
     <h1 itemprop="name" id="title">Is Your Functional Suite Done Right?</h1>
+    
+    <p class="byline f6 gray">
+      By <a href="../../about/" rel="author" itemprop="author">Ranjan Sakalley</a>
+      &middot;
+      <time datetime="2009-02-10" itemprop="datePublished">10 February 2009</time>
+    </p>
+    
 
     
 
     <article itemprop="articleBody" id="content" class="w-90 lh-copy">
-      <p><em>Feb 10th, 2009</em></p>
-<p>On the last two projects that I have worked on, both being fairly sized in terms of people (40+), I have seen enormous effort being spent on functional testing. The effort, though not completely wasted, hasn’t yielded proportional gains in terms of quality improvements and quicker feedback on a higher integration level. The following list tries to address issues and my take on fixing them.</p>
+      <p>On the last two projects that I have worked on, both being fairly sized in terms of people (40+), I have seen enormous effort being spent on functional testing. The effort, though not completely wasted, hasn’t yielded proportional gains in terms of quality improvements and quicker feedback on a higher integration level. The following list tries to address issues and my take on fixing them.</p>
 <h2 id="separation-of-concerns">Separation of Concerns</h2>
 <p>Functional suites suffer most from a lack of clear directive on what they are written for. Adding view tests (testing windows UI/html output) which cannot be tested by your regular unit tests to your functional suite is a recipe for disaster. View tests do not belong in the function suite. Unfortunately such tests form almost half of the suite. Coupling these not only increases the run time of a suite, it also mandates that the same testing tool is used for both these sets. Think of an ASP.Net website you are developing. A view test suite can be written using the lightening fast NUnitASP toolset, because you wouldn’t need to attack cross browser compatibility issues and integration between your user interface and services, and you can write your functional suite with Selenium or your favorite browser based testing tool. Also, view tests should be a part of the tests that a pair runs before they check-in, while all functional tests might not (teams generally decide on a subset as smoke), so dividing your tests judiciously between view tests and functional tests is of utmost importance.</p>
 <p>Learning: There should be a clear divide between regression functional tests and view tests. Before adding a new test, ask yourself whether you want to test just the view or integration and functionality.</p>

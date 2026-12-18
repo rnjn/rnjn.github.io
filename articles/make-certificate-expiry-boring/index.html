@@ -6,36 +6,27 @@
   <head>
     <meta charset="utf-8" />
 
-    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
-<meta name="description" content="" />
-<meta name="HandheldFriendly" content="True" />
-<meta name="MobileOptimized" content="320" />
-<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-
-
-<meta name="keywords" content="">
-
-
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="How to treat TLS certificate expiry as an operational signal: where certificates live, how to monitor expiry across Kubernetes, VMs and cloud services, and how to alert early." />
+<meta name="author" content="Ranjan Sakalley" />
 <meta property="og:type" content="article" />
-<meta property="og:description" content="" />
 <meta property="og:title" content="Make Certificate Expiry Boring" />
-<meta property="og:site_name" content="🏡" />
-<meta property="og:image" content="" />
-<meta property="og:image:type" content="image/jpeg" />
-<meta property="og:image:width" content="" />
-<meta property="og:image:height" content="" />
+<meta property="og:description" content="How to treat TLS certificate expiry as an operational signal: where certificates live, how to monitor expiry across Kubernetes, VMs and cloud services, and how to alert early." />
+<meta property="og:site_name" content="Ranjan Sakalley" />
 <meta property="og:url" content="https://rnjn.in/articles/make-certificate-expiry-boring/" />
-<meta property="og:locale" content="en-us" />
-<meta property="article:published_time" content="2025-11-20
-" /> <meta property="article:modified_time" content="2025-11-20
-" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:image" content="https://rnjn.in/articles/og/cert-expiry.jpg" />
+<meta property="og:image:width" content="1177" />
+<meta property="og:image:height" content="1200" />
+<meta property="article:published_time" content="2025-11-20T09:22:12&#43;05:30" />
+<meta property="article:modified_time" content="2025-11-20T09:22:12&#43;05:30" />
+<meta property="article:author" content="https://rnjn.in/about/" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@rnjn" />
+<meta name="twitter:creator" content="@rnjn" />
 
 
-
-
-
-
-    <title>Make Certificate Expiry Boring</title>
+    <title>Make Certificate Expiry Boring | Ranjan Sakalley</title>
     <link rel="canonical" href="https://rnjn.in/articles/make-certificate-expiry-boring/" />
 
 
@@ -71,25 +62,14 @@
         }
       </script>
 
-
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-3R801NES6J"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-3R801NES6J');
-</script>
-
-
 <link rel="stylesheet" href="https://rnjn.in/stylesheets/style.css">
+
     <link rel="shortcut icon" href="../../favicon.ico" type="image/x-icon" />
-    <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
-
-<link rel="stylesheet" href="https://rnjn.in/stylesheets/style.css">
+    
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@id":"https://rnjn.in/about/#person","@type":"Person","name":"Ranjan Sakalley","sameAs":["https://www.linkedin.com/in/rnjns/","https://github.com/rnjn","https://twitter.com/rnjn","https://www.goodreads.com/user/show/235359-ranjan"],"url":"https://rnjn.in/about/"},"dateModified":"2025-11-20T09:22:12+05:30","datePublished":"2025-11-20T09:22:12+05:30","description":"How to treat TLS certificate expiry as an operational signal: where certificates live, how to monitor expiry across Kubernetes, VMs and cloud services, and how to alert early.","headline":"Make Certificate Expiry Boring","image":{"@type":"ImageObject","height":1200,"url":"https://rnjn.in/articles/og/cert-expiry.jpg","width":1177},"inLanguage":"en","mainEntityOfPage":"https://rnjn.in/articles/make-certificate-expiry-boring/","publisher":{"@id":"https://rnjn.in/about/#person","@type":"Person","name":"Ranjan Sakalley","sameAs":["https://www.linkedin.com/in/rnjns/","https://github.com/rnjn","https://twitter.com/rnjn","https://www.goodreads.com/user/show/235359-ranjan"],"url":"https://rnjn.in/about/"},"url":"https://rnjn.in/articles/make-certificate-expiry-boring/","wordCount":4091}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://rnjn.in/","name":"Home","position":1},{"@type":"ListItem","item":"https://rnjn.in/articles/","name":"Articles","position":2},{"@type":"ListItem","item":"https://rnjn.in/articles/make-certificate-expiry-boring/","name":"Make Certificate Expiry Boring","position":3}]}</script>
 
   </head>
-
 
 <body
   lang="en-us"
@@ -110,11 +90,18 @@
 
   <main id="main" class="mt5" role="main">
     <h1 itemprop="name" id="title">Make Certificate Expiry Boring</h1>
+    
+    <p class="byline f6 gray">
+      By <a href="../../about/" rel="author" itemprop="author">Ranjan Sakalley</a>
+      &middot;
+      <time datetime="2025-11-20" itemprop="datePublished">20 November 2025</time>
+    </p>
+    
 
     
 
     <article itemprop="articleBody" id="content" class="w-90 lh-copy">
-      <figure><img src="../cert-expiry.png"
+      <figure><img src="../cert-expiry.webp"
 			alt="SSL Certificate Expiry" width="50%">
 </figure>
 
